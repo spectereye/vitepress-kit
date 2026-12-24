@@ -16,7 +16,7 @@ Reusable VitePress template package extracted for standalone multi-site repos an
 Install from GitHub tag (or npm / local tarball):
 
 ```powershell
-yarn add --dev vitepress@1.6.4 vue@3.5.26 vite@5.4.21 @vue/compiler-sfc@3.5.26 github:spectereye/vitepress-kit#v0.1.0
+yarn add --dev vitepress@1.6.4 vue@3.5.26 vite@5.4.21 @vue/compiler-sfc@3.5.26 github:spectereye/vitepress-kit#v0.1.1
 ```
 
 `docs/.vitepress/config.mjs`:
@@ -51,6 +51,8 @@ Optional Cloudflare Pages comments (keep `migrations/0001_comments.sql` local to
 
 Use `createSharedConfig({ sidebarOptions, socialLinks })` from `vitepress-kit/config` if you need custom sidebar or social link defaults.
 
+Add a `.node-version` file containing `22` at the site root so Cloudflare Pages builds with Node.js 22 (required by transitive `@vueuse/core@15`).
+
 ## Rebuilding the prebuilt presentation viewer
 
 Only needed when modifying files under `slides/`:
@@ -72,7 +74,7 @@ yarn test
 yarn pack:local
 ```
 
-## Publishing `v0.1.0` and switching sites from local tarball to GitHub
+## Publishing `v0.1.1` and switching sites from local tarball to GitHub
 
 1. Create a public GitHub repository `https://github.com/spectereye/vitepress-kit`.
 2. Push this repository and tag:
@@ -80,13 +82,13 @@ yarn pack:local
    ```powershell
    git remote add origin https://github.com/spectereye/vitepress-kit.git
    git push -u origin master
-   git push origin v0.1.0
+   git push origin v0.1.1
    ```
 
-3. Run the helper script to switch `blog`, `calc`, `tool`, and `alfa` to `github:spectereye/vitepress-kit#v0.1.0`, reinstall, test, and build:
+3. Run the helper script to switch `blog`, `calc`, `tool`, and `alfa` to `github:spectereye/vitepress-kit#v0.1.1`, reinstall, test, and build:
 
    ```powershell
-   .\scripts\switch-sites-to-github.ps1 -Tag v0.1.0
+   .\scripts\switch-sites-to-github.ps1 -Tag v0.1.1
    ```
 
 ## License

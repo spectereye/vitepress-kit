@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, realpathSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
@@ -164,10 +164,16 @@ export function createSharedConfig(options = {}) {
         presentServePlugin(),
         {
           name: 'vitepress-kit-fs',
-          /** Allow site assets and the installed kit package without granting ancestor directories. */
+          /** Allow site assets, the installed kit package, and a junctioned node_modules target without granting ancestor directories. */
           configResolved(config) {
-            config.server.fs.allow = ['docs', 'stores', 'src', 'assets', 'node_modules', kitRoot]
+            const allow = ['docs', 'stores', 'src', 'assets', 'node_modules', kitRoot]
               .map(p => resolve(p).replaceAll('\\', '/'))
+            const nm = resolve('node_modules')
+            if (existsSync(nm)) {
+              const realNm = realpathSync(nm).replaceAll('\\', '/')
+              if (!allow.includes(realNm)) allow.push(realNm)
+            }
+            config.server.fs.allow = allow
           },
         },
       ],
