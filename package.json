@@ -1,0 +1,66 @@
+{
+  "name": "vitepress-kit",
+  "version": "0.1.0",
+  "description": "Shared VitePress theme, A4 print layout, interactive math/comment components, Cloudflare Pages comments API, and article presentation viewer.",
+  "license": "MIT",
+  "type": "module",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/spectereye/vitepress-kit.git"
+  },
+  "packageManager": "yarn@1.22.22",
+  "bin": {
+    "vitepress-kit-comments-build": "./bin/build-comments-local.mjs"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "bin",
+    "config",
+    "theme",
+    "common",
+    "comments",
+    "dist/present"
+  ],
+  "exports": {
+    "./config": "./config/index.mjs",
+    "./theme": "./theme/index.js",
+    "./theme/*": "./theme/*",
+    "./article": "./config/article.mjs",
+    "./boundaries": "./config/boundaries.mjs",
+    "./markdownTableSpans": "./config/markdownTableSpans.mjs",
+    "./common/*": "./common/*",
+    "./comments/_middleware.js": "./comments/_middleware.js",
+    "./comments/api/comments.js": "./comments/api/comments.js",
+    "./comments/lib/private-access.mjs": "./comments/lib/private-access.mjs",
+    "./comments/migrations/0001_comments.sql": "./comments/migrations/0001_comments.sql",
+    "./present": "./dist/present/index.html"
+  },
+  "dependencies": {
+    "autoprefixer": "^10.4.23",
+    "element-plus": "^2.13.0",
+    "lodash-es": "^4.17.22",
+    "markdown-it-internal-link": "^1.0.4",
+    "markdown-it-katex": "^2.0.3",
+    "markdown-it-task-lists": "^2.1.1",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.19",
+    "vitepress-sidebar": "^1.33.1"
+  },
+  "peerDependencies": {
+    "vitepress": "^1.6.3",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "markdown-it": "14.1.1",
+    "vitepress": "1.6.4",
+    "vue": "3.5.26",
+    "yaml": "2.8.2"
+  },
+  "scripts": {
+    "build:present": "node slides/viewer.mjs",
+    "test": "node --test tests/*.test.mjs slides/parser.test.mjs",
+    "pack:local": "yarn pack --filename vitepress-kit-0.1.0.tgz"
+  }
+}

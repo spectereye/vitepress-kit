@@ -1,0 +1,47 @@
+/* Page width */
+:root {
+  --vp-layout-max-width: max(1440px, min(100vw, 1920px));
+}
+
+/* each is VitePress’s original limit plus 480px */
+.VPDoc:not(.has-sidebar) .container {
+  max-width: 1584px !important;
+}
+.VPDoc:not(.has-sidebar) .content {
+  max-width: 1264px !important;
+}
+.VPDoc.has-aside .content-container {
+  max-width: 1168px !important;
+}
+
+/* Hide empty headers */
+thead th:empty {
+  display: none;
+}
+
+/* Only remove borders for tables that have empty headers */
+table:has(thead th:empty),
+table:has(thead th:empty) tr,
+table:has(thead th:empty) td,
+table:has(thead th:empty) th {
+  border: none !important;
+  border-collapse: collapse !important;
+}
+
+/* Font size for tables with empty headers */
+table:has(thead th:empty) td {
+  font-size: 1em !important;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.katex-html {
+  display: none;
+}
+
+.VPDoc h1,
+.VPDoc h2 {
+  margin: 0;
+  border-top: 0px;
+  border-bottom: 1px solid var(--vp-c-divider);
+}

@@ -1,0 +1,7 @@
+node_modules/
+*.tgz
+.slidev/
+slides/node_modules/
+slides/.slidev/
+.wrangler/
+*.log

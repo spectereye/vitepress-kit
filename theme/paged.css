@@ -1,0 +1,118 @@
+@media print {
+  :root {
+    /* Body scale: 0.9 = 90%; page headers and footers keep their own size. */
+    --print-content-scale: 0.9;
+  }
+
+  @page {
+    size: A4;
+    border: 0.5px solid var(--vp-c-divider);
+    margin: 10mm 8mm;
+    padding: 0mm 0mm;
+  }
+
+  @page {
+    font-size: 8pt;
+
+    @top-left {
+      content: var(--print-page-title);
+    }
+    @top-center {
+      content: none;
+    }
+    @top-right {
+      content: counter(page) '/' counter(pages);
+    }
+    @bottom-left {
+      content: 'Ⓒ' var(--print-page-domain);
+    }
+    @bottom-center {
+      content: none;
+    }
+    @bottom-right {
+      content: '@' var(--print-page-date);
+    }
+
+    /* @page:first {
+    @top-left { content: none; }
+    @top-center { content: none;}
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-center { content: none; }
+    @bottom-right { content: none; }
+    } */
+  }
+
+  /* Let printed pages follow content height instead of the screen viewport. */
+  body,
+  .Layout {
+    min-height: 0 !important;
+  }
+
+  /* Remove home spacing that can spill onto an empty final page. */
+  .VPHome {
+    margin-bottom: 0 !important;
+  }
+
+  /* Use the printable width instead of reserving space for navigation. */
+  .VPContent,
+  .VPDoc,
+  .VPDoc .container,
+  .VPDoc .content,
+  .VPDoc .content-container,
+  .VPDoc:not(.has-sidebar) .container,
+  .VPDoc:not(.has-sidebar) .content,
+  .VPDoc.has-aside .content-container {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+  }
+
+  /* Desktop breakpoints reserve sidebar space even when it is hidden. */
+  .VPContent {
+    padding: 0 !important;
+    zoom: var(--print-content-scale);
+  }
+
+  /* Keep a consistent inset from the page border at every paper size. */
+  .VPDoc {
+    padding: calc(5mm / var(--print-content-scale)) !important;
+  }
+
+  .VPDoc .content {
+    padding: 0 !important;
+  }
+
+  .VPDoc .container {
+    display: block !important;
+  }
+
+  /* Hide non-essential elements when printing */
+  .VPNav,
+  .VPLocalNav,
+  .VPSidebar,
+  .VPFooter,
+  .VPDocFooter,
+  .VPDoc .aside {
+    display: none !important;
+  }
+
+  /* Hide print button */
+  .print-button {
+    display: none !important;
+  }
+
+  .print-heading .header-anchor {
+    display: none;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+  .vp-doc :is(h1, h2, h3, h4) { break-after: avoid; }
+  .vp-doc tr { break-inside: avoid; }
+  .vp-doc table { overflow: visible; display: table; }
+  .vp-doc pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+}

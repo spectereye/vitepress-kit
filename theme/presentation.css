@@ -1,0 +1,26 @@
+/* Preserve the normal document flow outside the Slidev frame. */
+.article-slide { display: contents; }
+
+html[data-presentation] {
+  scroll-padding: 0;
+  scroll-padding-top: 1rem;
+  --vp-nav-height: 0px;
+  --vp-sidebar-width: 0px;
+}
+html[data-presentation] :is(.VPNav, .VPLocalNav, .VPSidebar, .aside, .VPDocFooter, .VPFooter, .no-print:not(.toggle-label), .slide-rule, .header-anchor, .article-slide) {
+  display: none !important;
+}
+html[data-presentation] :is(.VPContent, .VPDoc, .VPDoc .content, .VPDoc .content-container) {
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+}
+html[data-presentation] .vp-doc {
+  padding: 2rem 2.5rem 2.5rem;
+  font-size: 1.2rem;
+}
+html[data-presentation] .vp-doc p { line-height: 1.6; }
+html[data-presentation] .vp-doc h1,
+html[data-presentation] .vp-doc h2 { margin-top: 0; }
+

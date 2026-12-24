@@ -1,0 +1,25 @@
+{
+  "name": "vitepress-kit-slides",
+  "private": true,
+  "packageManager": "yarn@1.22.22",
+  "devDependencies": {
+    "@slidev/cli": "53.5.2",
+    "@slidev/theme-default": "0.25.0",
+    "vue": "3.5.26",
+    "markdown-it": "14.1.1",
+    "yaml": "2.8.2",
+    "playwright-chromium": "1.56.1"
+  },
+  "resolutions": {
+    "unocss": "66.14.0",
+    "@unocss/config": "66.14.0",
+    "@unocss/inspector": "66.14.0",
+    "@unocss/rule-utils": "66.14.0",
+    "@unocss/reset": "66.14.0",
+    "@unocss/core": "66.14.0",
+    "@unocss/vite": "66.14.0",
+    "@unocss/preset-wind3": "66.14.0",
+    "@unocss/extractor-mdc": "66.14.0"
+  },
+  "workspaces": []
+}
