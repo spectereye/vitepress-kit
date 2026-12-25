@@ -4,17 +4,31 @@ const restoredPaths = new Set()
 </script>
 
 <script setup>
-import { computed, ref, watch, nextTick, onMounted, Teleport, onUnmounted, watchEffect } from 'vue'
+import { computed, inject, ref, watch, nextTick, onMounted, Teleport, onUnmounted, watchEffect } from 'vue'
 import { allStore } from '@site-store'
+import { CALC_STORE_KEY } from './defineCalc.mjs'
 import { debounce } from 'lodash-es'
 
-const $g = allStore
+const pageStore = inject(CALC_STORE_KEY, null)
 const props = defineProps({
   v: {
     type: String,
     required: true,
     validator: value => typeof value === 'string' && value.length > 0,
   },
+  store: {
+    type: Object,
+    default: null,
+  },
+})
+
+// Prefer explicit store prop, then page-local defineCalc() store, then site-wide allStore.
+const activeStore = computed(() => props.store ?? pageStore ?? allStore)
+const isLocalStore = computed(() => Boolean(props.store || pageStore))
+const storageKey = computed(() => {
+  if (!isLocalStore.value) return props.v
+  const pathname = typeof location !== 'undefined' ? location.pathname : ''
+  return `vpk:${pathname}:${props.v}`
 })
 
 // Refs
@@ -23,8 +37,8 @@ const measure = ref(null)
 
 // Computed properties
 const parsedPath = computed(() => parsePath(props.v))
-const currentValue = computed(() => getValueFromPath($g, parsedPath.value))
-const fieldOwner = computed(() => parsedPath.value.length > 1 ? getValueFromPath($g, parsedPath.value.slice(0, -1)) : $g)
+const currentValue = computed(() => getValueFromPath(activeStore.value, parsedPath.value))
+const fieldOwner = computed(() => parsedPath.value.length > 1 ? getValueFromPath(activeStore.value, parsedPath.value.slice(0, -1)) : activeStore.value)
 const fieldName = computed(() => parsedPath.value[parsedPath.value.length - 1])
 const numericRule = computed(() => (fieldOwner.value?.param_rules ?? fieldOwner.value?.input_rules)?.[fieldName.value])
 const fieldError = computed(() => (fieldOwner.value?.param_errors ?? fieldOwner.value?.input_errors)?.[fieldName.value] || '')
@@ -42,7 +56,7 @@ const optionsPath = computed(() => {
   return path
 })
 const options = computed(() => {
-  const opts = getValueFromPath($g, optionsPath.value)
+  const opts = getValueFromPath(activeStore.value, optionsPath.value)
   return Array.isArray(opts) ? opts : []
 })
 
@@ -272,7 +286,7 @@ function getValueFromPath(obj, path) {
  */
 function updateValue(newValue, save = true) {
   const fieldPath = parsePath(props.v)
-  let target = $g
+  let target = activeStore.value
 
   const lastPart = fieldPath[fieldPath.length - 1]
   const parentPath = fieldPath.slice(0, -1)
@@ -302,7 +316,7 @@ function updateValue(newValue, save = true) {
 
   if (save && typeof localStorage !== 'undefined') {
     try {
-      localStorage.setItem(props.v, JSON.stringify(newValue))
+      localStorage.setItem(storageKey.value, JSON.stringify(newValue))
     } catch (e) {
       console.error(`Error saving value for "${props.v}" to localStorage`, e)
     }
@@ -422,16 +436,16 @@ function handleClickOutside(event) {
 onMounted(() => {
   document.addEventListener('click', handleClickOutside)
 
-  if (typeof localStorage !== 'undefined' && !restoredPaths.has(props.v)) {
-    restoredPaths.add(props.v)
-    const storedValue = localStorage.getItem(props.v)
+  if (typeof localStorage !== 'undefined' && !restoredPaths.has(storageKey.value)) {
+    restoredPaths.add(storageKey.value)
+    const storedValue = localStorage.getItem(storageKey.value)
     if (storedValue !== null) {
       try {
         const parsedValue = JSON.parse(storedValue)
         updateValue(parsedValue, false) // don't save back to storage
       } catch (e) {
         console.error(`Error loading value for "${props.v}" from localStorage`, e)
-        localStorage.removeItem(props.v) // remove corrupted data
+        localStorage.removeItem(storageKey.value) // remove corrupted data
       }
     }
   }

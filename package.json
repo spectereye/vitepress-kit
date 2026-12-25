@@ -29,6 +29,7 @@
     "./theme/*": "./theme/*",
     "./article": "./config/article.mjs",
     "./boundaries": "./config/boundaries.mjs",
+    "./codeExec": "./config/codeExec.mjs",
     "./markdownTableSpans": "./config/markdownTableSpans.mjs",
     "./common/*": "./common/*",
     "./comments/_middleware.js": "./comments/_middleware.js",
@@ -44,6 +45,7 @@
     "markdown-it-internal-link": "^1.0.4",
     "markdown-it-katex": "^2.0.3",
     "markdown-it-task-lists": "^2.1.1",
+    "mathjs": "^14.9.1",
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.19",
     "vitepress-sidebar": "^1.33.1"

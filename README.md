@@ -4,9 +4,9 @@ Reusable VitePress template package extracted for standalone multi-site repos an
 
 ## What's included
 
-- **Config (`vitepress-kit/config`)**: shared VitePress config with `vitepress-sidebar`, KaTeX, task lists, internal links, table row/col spans (`^` / `>`), local search filtering, article slide boundaries, SSR/optimizeDeps wiring, and automatic `/_present/` viewer serving & bundling.
+- **Config (`vitepress-kit/config`)**: shared VitePress config with `vitepress-sidebar`, KaTeX, task lists, internal links, table row/col spans (`^` / `>`), local search filtering, executable JS/TS calculation blocks (`codeExec`), article slide boundaries, SSR/optimizeDeps wiring, and automatic `/_present/` viewer serving & bundling.
 - **Theme (`vitepress-kit/theme`)**: default theme extension with Element Plus, Tailwind, A4 native print CSS, presentation CSS, global components (`Inp`, `PrintButton`, `ContentToggle`, `DynamicTOC`, `Comment`, `MeshProbe`, `DeckControls`), and `beforeprint` metadata hooks.
-- **Components & helpers (`vitepress-kit/common/*`)**: reusable Vue components plus `commentThreads.mjs`, `paramValidation.mjs`, and `parseMdDb.mjs`.
+- **Components & helpers (`vitepress-kit/common/*`)**: reusable Vue components plus `defineCalc.mjs`, `commentThreads.mjs`, `paramValidation.mjs`, and `parseMdDb.mjs`.
 - **Cloudflare Pages comments (`vitepress-kit/comments/*`)**: Pages middleware, D1 comments API handler with Turnstile verification, private-page access helper, and `0001_comments.sql` migration.
 - **Prebuilt presentation viewer (`dist/present/`)**: Slidev-powered article viewer served at `/_present/` during dev/preview and copied into `<outDir>/_present` on build. Consuming sites do **not** install Slidev.
 - **Local comments build helper (`vitepress-kit-comments-build`)**: cross-platform Node CLI wrapping `yarn docs:build` with Cloudflare's public Turnstile test site key.
@@ -42,6 +42,43 @@ export default theme
 ```
 
 If the site has a reactive store, place it at `stores/allStore.js` (exporting `allStore`). Otherwise an empty default store is used automatically.
+
+## Single-file executable calculations
+
+You can keep engineering formulas, validation, inputs, and prose in a single `.md` file without creating `stores/*.js`. Top-level ` ```js exec `, ` ```js calc `, ` ```ts exec `, and ` ```ts calc ` fences are merged into one Vue `<script setup>` block (with imports hoisted and deduplicated):
+
+````markdown
+# Beam Bending Check
+
+```js exec
+const $ = defineCalc({
+  F: 1000,
+  L: 2000,
+  W: 50000,
+  get M() { return (this.F * this.L) / 4 },
+  get sigma() { return round(this.M / this.W, 2) },
+}, {
+  F: { min: 0 },
+  L: { exclusiveMin: 0 },
+  W: { exclusiveMin: 0 },
+})
+```
+
+| | |
+| --- | --- |
+| $F$ = <inp v="F" /> N | Applied load |
+| $L$ = <inp v="L" /> mm | Span length |
+| $M$ = {{ $.M }} N·mm | Max bending moment |
+| $\sigma$ = {{ $.sigma }} MPa | Max bending stress |
+````
+
+- Modifiers: hidden by default (`hide`); add `show` to render the code block, or `fold` to wrap it in a collapsible no-print `<ContentToggle>`.
+- Smart auto-imports (only injected when referenced and not already bound): `reactive`, `ref`, `computed`, `watch` (`vue`); `defineCalc` (`vitepress-kit/common/defineCalc.mjs`); `withParamValidation` (`vitepress-kit/common/paramValidation.mjs`); `parseMdDb` (`vitepress-kit/common/parseMdDb.mjs`); `round`, `evaluate` (`mathjs`).
+- `<inp v="..." />` resolves `props.store` → injected `defineCalc()` store → site-wide `allStore` (`$g`). Page-local stores namespace `localStorage` keys by pathname (`vpk:<pathname>:<v>`).
+
+## VS Code preview extension
+
+The companion VS Code extension lives in the sibling repository `vitepress-kit-vscode` (`https://github.com/spectereye/vitepress-kit-vscode`). It previews both VitePress sites and standalone `.md` files side-by-side with full styling, single-file `js exec` calculations, H1 Printer (browser A4 PDF with synced `<inp>` values), and H1 Slidev Presenter.
 
 Optional Cloudflare Pages comments (keep `migrations/0001_comments.sql` local to each site):
 

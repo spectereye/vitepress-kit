@@ -7,6 +7,7 @@ import taskLists from 'markdown-it-task-lists'
 import markdownItInternalLink from 'markdown-it-internal-link'
 import markdownItKatex from 'markdown-it-katex'
 import article from './article.mjs'
+import codeExec from './codeExec.mjs'
 import markdownTableSpans from './markdownTableSpans.mjs'
 import { copyPresentDist, presentServePlugin } from './presentPlugin.mjs'
 
@@ -96,7 +97,7 @@ export function createSharedConfig(options = {}) {
           component: 'PrintButton',
         },
       ],
-      sidebar: generateSidebar(sidebarOptions),
+      sidebar: options.sidebar === false ? [] : generateSidebar(sidebarOptions),
       search: {
         provider: 'local',
         options: {
@@ -123,6 +124,7 @@ export function createSharedConfig(options = {}) {
         md.use(markdownItInternalLink)
         md.use(markdownItKatex)
         md.use(markdownTableSpans)
+        md.use(codeExec)
         md.use(article)
 
         const originalHeadingOpen = md.renderer.rules.heading_open
@@ -150,12 +152,15 @@ export function createSharedConfig(options = {}) {
 
     vite: {
       resolve: {
-        alias: { '@site-store': storePath },
+        alias: [
+          { find: '@site-store', replacement: storePath },
+          { find: /^vitepress-kit\/(.*)$/, replacement: `${kitRoot.replaceAll('\\', '/')}/$1` },
+        ],
         dedupe: ['vue'],
       },
       optimizeDeps: {
         exclude: ['vitepress-kit'],
-        include: ['element-plus', 'lodash-es'],
+        include: ['element-plus', 'lodash-es', 'mathjs'],
       },
       ssr: {
         noExternal: ['vitepress-kit', 'element-plus'],
@@ -173,7 +178,11 @@ export function createSharedConfig(options = {}) {
               const realNm = realpathSync(nm).replaceAll('\\', '/')
               if (!allow.includes(realNm)) allow.push(realNm)
             }
-            config.server.fs.allow = allow
+            const extra = [
+              ...(options.fsAllow ?? []),
+              ...(Array.isArray(config.server.fs.allow) ? config.server.fs.allow : []),
+            ].map(p => resolve(p).replaceAll('\\', '/'))
+            config.server.fs.allow = [...new Set([...allow, ...extra])]
           },
         },
       ],
@@ -190,4 +199,4 @@ export function createSharedConfig(options = {}) {
   })
 }
 
-export default createSharedConfig()
+export default existsSync(resolve('docs')) ? createSharedConfig() : createSharedConfig({ sidebar: false })
