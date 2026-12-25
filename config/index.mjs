@@ -118,6 +118,7 @@ export function createSharedConfig(options = {}) {
       breaks: true,
       lineNumbers: true,
       math: false, // builtin mathjax is not working with options
+      toc: { pattern: /^(?:\[\[toc\]\]|\[toc\])$/i },
 
       config: md => {
         md.use(taskLists)
