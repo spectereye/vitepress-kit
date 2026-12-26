@@ -10,6 +10,7 @@ import './presentation.css'
 import { allStore } from '@site-store'
 import MathInput from '../common/MathInput.vue'
 import PrintButton from '../common/PrintButton.vue'
+import PresentButton from '../common/PresentButton.vue'
 import ContentToggle from '../common/ContentToggle.vue'
 import DynamicTOC from '../common/DynamicTOC.vue'
 import Comment from '../common/Comment.vue'
@@ -24,6 +25,7 @@ export default {
     // register your custom global components
     app.component('Inp', MathInput)
     app.component('PrintButton', PrintButton)
+    app.component('PresentButton', PresentButton)
     app.component('ContentToggle', ContentToggle)
     app.component('DynamicTOC', DynamicTOC)
     app.component('Comment', Comment)

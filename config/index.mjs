@@ -96,6 +96,10 @@ export function createSharedConfig(options = {}) {
           type: 'component',
           component: 'PrintButton',
         },
+        {
+          type: 'component',
+          component: 'PresentButton',
+        },
       ],
       sidebar: options.sidebar === false ? [] : generateSidebar(sidebarOptions),
       search: {

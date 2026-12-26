@@ -1,6 +1,6 @@
 {
   "name": "vitepress-kit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Shared VitePress theme, A4 print layout, interactive math/comment components, Cloudflare Pages comments API, and article presentation viewer.",
   "license": "MIT",
   "type": "module",
@@ -63,6 +63,6 @@
   "scripts": {
     "build:present": "node slides/viewer.mjs",
     "test": "node --test tests/*.test.mjs slides/parser.test.mjs",
-    "pack:local": "yarn pack --filename vitepress-kit-0.1.1.tgz"
+    "pack:local": "yarn pack --filename vitepress-kit-0.1.2.tgz"
   }
 }
